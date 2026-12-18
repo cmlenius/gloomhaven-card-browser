@@ -9,6 +9,15 @@
     "linkLabel": "Created by kalamadude"
   },
   {
+    "id": "BUL",
+    "game": "cc",
+    "colour": "#ded4b1",
+    "base": true,
+    "name": "bulwark",
+    "link": "https://discord.com/channels/728375347732807825/1298631301124984884",
+    "linkLabel": "Created by Golden Aegis"
+  },
+  {
     "id": "CO",
     "game": "cc",
     "colour": "#ff7700",
