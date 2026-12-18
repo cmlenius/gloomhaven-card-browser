@@ -46,6 +46,27 @@ export const characterAdditionalCards: Record<string, Record<string, CharacterAd
         ],
       },
     ],
+    BUL: [
+      {
+        label: "Solo Item",
+        cards: [
+          {
+            name: "radiant anvil",
+            image: "character-ability-cards/custom-content/BUL/cc-add-solo-front.jpeg",
+            imageBack: "character-ability-cards/custom-content/BUL/cc-add-solo-back.jpeg",
+          },
+        ],
+      },
+      {
+        label: "Rupture Rules",
+        cards: [
+          {
+            name: "rupture condition rules",
+            image: "character-ability-cards/custom-content/BUL/cc-add-rupture-rules.jpeg",
+          },
+        ],
+      },
+    ],
   },
   fh: {
     BB: [

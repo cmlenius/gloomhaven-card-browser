@@ -5522,5 +5522,215 @@
     "image": "character-ability-cards/custom-content/DRM/cc-drm-back.jpeg",
     "initiative": "0",
     "level": "0"
+  },
+  {
+    "name": "measured bolt",
+    "expansion": "custom-content",
+    "image": "character-ability-cards/custom-content/BUL/cc-measured-bolt.jpeg",
+    "initiative": "17",
+    "level": "1"
+  },
+  {
+    "name": "golden aegis",
+    "expansion": "custom-content",
+    "image": "character-ability-cards/custom-content/BUL/cc-golden-aegis.jpeg",
+    "initiative": "19",
+    "level": "1"
+  },
+  {
+    "name": "wall of steel",
+    "expansion": "custom-content",
+    "image": "character-ability-cards/custom-content/BUL/cc-wall-of-steel.jpeg",
+    "initiative": "20",
+    "level": "1"
+  },
+  {
+    "name": "restoration of strength",
+    "expansion": "custom-content",
+    "image": "character-ability-cards/custom-content/BUL/cc-restoration-of-strength.jpeg",
+    "initiative": "31",
+    "level": "1"
+  },
+  {
+    "name": "fortitude of the savvas",
+    "expansion": "custom-content",
+    "image": "character-ability-cards/custom-content/BUL/cc-fortitude-of-the-savvas.jpeg",
+    "initiative": "35",
+    "level": "1"
+  },
+  {
+    "name": "harrow the soil",
+    "expansion": "custom-content",
+    "image": "character-ability-cards/custom-content/BUL/cc-harrow-the-soil.jpeg",
+    "initiative": "42",
+    "level": "1"
+  },
+  {
+    "name": "crush underfoot",
+    "expansion": "custom-content",
+    "image": "character-ability-cards/custom-content/BUL/cc-crush-underfoot.jpeg",
+    "initiative": "53",
+    "level": "1"
+  },
+  {
+    "name": "vessel of retribution",
+    "expansion": "custom-content",
+    "image": "character-ability-cards/custom-content/BUL/cc-vessel-of-retribution.jpeg",
+    "initiative": "64",
+    "level": "1"
+  },
+  {
+    "name": "shattered earth",
+    "expansion": "custom-content",
+    "image": "character-ability-cards/custom-content/BUL/cc-shattered-earth.jpeg",
+    "initiative": "67",
+    "level": "1"
+  },
+  {
+    "name": "living battering ram",
+    "expansion": "custom-content",
+    "image": "character-ability-cards/custom-content/BUL/cc-living-battering-ram.jpeg",
+    "initiative": "69",
+    "level": "1"
+  },
+  {
+    "name": "pummel into dust",
+    "expansion": "custom-content",
+    "image": "character-ability-cards/custom-content/BUL/cc-pummel-into-dust.jpeg",
+    "initiative": "11",
+    "level": "X"
+  },
+  {
+    "name": "enduring resilience",
+    "expansion": "custom-content",
+    "image": "character-ability-cards/custom-content/BUL/cc-enduring-resilience.jpeg",
+    "initiative": "27",
+    "level": "X"
+  },
+  {
+    "name": "slam into the crag",
+    "expansion": "custom-content",
+    "image": "character-ability-cards/custom-content/BUL/cc-slam-into-the-crag.jpeg",
+    "initiative": "78",
+    "level": "X"
+  },
+  {
+    "name": "reverberating collision",
+    "expansion": "custom-content",
+    "image": "character-ability-cards/custom-content/BUL/cc-reverberating-collision.jpeg",
+    "initiative": "18",
+    "level": "2"
+  },
+  {
+    "name": "scatter like pebbles",
+    "expansion": "custom-content",
+    "image": "character-ability-cards/custom-content/BUL/cc-scatter-like-pebbles.jpeg",
+    "initiative": "41",
+    "level": "2"
+  },
+  {
+    "name": "break upon the anvil",
+    "expansion": "custom-content",
+    "image": "character-ability-cards/custom-content/BUL/cc-break-upon-the-anvil.jpeg",
+    "initiative": "26",
+    "level": "3"
+  },
+  {
+    "name": "cast aside",
+    "expansion": "custom-content",
+    "image": "character-ability-cards/custom-content/BUL/cc-cast-aside.jpeg",
+    "initiative": "72",
+    "level": "3"
+  },
+  {
+    "name": "tectonic grasp",
+    "expansion": "custom-content",
+    "image": "character-ability-cards/custom-content/BUL/cc-tectonic-grasp.jpeg",
+    "initiative": "13",
+    "level": "4"
+  },
+  {
+    "name": "worthy castigation",
+    "expansion": "custom-content",
+    "image": "character-ability-cards/custom-content/BUL/cc-worthy-castigation.jpeg",
+    "initiative": "38",
+    "level": "4"
+  },
+  {
+    "name": "immovable object",
+    "expansion": "custom-content",
+    "image": "character-ability-cards/custom-content/BUL/cc-immovable-object.jpeg",
+    "initiative": "22",
+    "level": "5"
+  },
+  {
+    "name": "unstoppable force",
+    "expansion": "custom-content",
+    "image": "character-ability-cards/custom-content/BUL/cc-unstoppable-force.jpeg",
+    "initiative": "86",
+    "level": "5"
+  },
+  {
+    "name": "magnetic shale",
+    "expansion": "custom-content",
+    "image": "character-ability-cards/custom-content/BUL/cc-magnetic-shale.jpeg",
+    "initiative": "12",
+    "level": "6"
+  },
+  {
+    "name": "power of the core",
+    "expansion": "custom-content",
+    "image": "character-ability-cards/custom-content/BUL/cc-power-of-the-core.jpeg",
+    "initiative": "65",
+    "level": "6"
+  },
+  {
+    "name": "feel no pain",
+    "expansion": "custom-content",
+    "image": "character-ability-cards/custom-content/BUL/cc-feel-no-pain.jpeg",
+    "initiative": "7",
+    "level": "7"
+  },
+  {
+    "name": "gatecrasher",
+    "expansion": "custom-content",
+    "image": "character-ability-cards/custom-content/BUL/cc-gatecrasher.jpeg",
+    "initiative": "50",
+    "level": "7"
+  },
+  {
+    "name": "due reprisal",
+    "expansion": "custom-content",
+    "image": "character-ability-cards/custom-content/BUL/cc-due-reprisal.jpeg",
+    "initiative": "10",
+    "level": "8"
+  },
+  {
+    "name": "seismic rush",
+    "expansion": "custom-content",
+    "image": "character-ability-cards/custom-content/BUL/cc-seismic-rush.jpeg",
+    "initiative": "77",
+    "level": "8"
+  },
+  {
+    "name": "vital resurgence",
+    "expansion": "custom-content",
+    "image": "character-ability-cards/custom-content/BUL/cc-vital-resurgence.jpeg",
+    "initiative": "25",
+    "level": "9"
+  },
+  {
+    "name": "improvised weapon",
+    "expansion": "custom-content",
+    "image": "character-ability-cards/custom-content/BUL/cc-improvised-weapon.jpeg",
+    "initiative": "37",
+    "level": "9"
+  },
+  {
+    "name": "bul back",
+    "expansion": "custom-content",
+    "image": "character-ability-cards/custom-content/BUL/cc-bul-back.jpeg",
+    "initiative": "0",
+    "level": "0"
   }
 ]

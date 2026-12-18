@@ -154,6 +154,18 @@ export const characters: Character[] = [
     linkLabel: "Created by kalamadude",
   },
   {
+    class: "BUL",
+    colour: "#ded4b1",
+    name: "bulwark",
+    game: "cc",
+    matImage: "character-mats/custom-content/cc-bulwark.jpeg",
+    matImageBack: "character-mats/custom-content/cc-bulwark-back.jpeg",
+    sheetImage: "character-perks/custom-content/cc-bulwark-perks.jpeg",
+    base: true,
+    link: "https://discord.com/channels/728375347732807825/1298631301124984884",
+    linkLabel: "Created by Golden Aegis",
+  },
+  {
     class: "CO",
     colour: "#ff7700",
     name: "core",
