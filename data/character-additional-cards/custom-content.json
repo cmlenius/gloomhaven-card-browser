@@ -30,5 +30,17 @@
         }
       ]
     }
+  ],
+  "DRM": [
+    {
+      "label": "Solo Item",
+      "cards": [
+        {
+          "name": "star-crossed slippers",
+          "image": "character-ability-cards/custom-content/DRM/cc-add-solo-back.jpeg",
+          "imageBack": "character-ability-cards/custom-content/DRM/cc-add-solo-front.jpeg"
+        }
+      ]
+    }
   ]
 }

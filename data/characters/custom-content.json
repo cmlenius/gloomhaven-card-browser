@@ -36,6 +36,15 @@
     "linkLabel": "Created by kalamadude"
   },
   {
+    "id": "DRM",
+    "game": "cc",
+    "colour": "#5f59a4",
+    "base": true,
+    "name": "dreamstrider",
+    "link": "https://discord.com/channels/728375347732807825/1317189462131867698",
+    "linkLabel": "Created by kalamadude"
+  },
+  {
     "id": "EW",
     "game": "cc",
     "colour": "#708390",

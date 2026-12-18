@@ -190,6 +190,18 @@ export const characters: Character[] = [
     linkLabel: "Created by kalamadude",
   },
   {
+    class: "DRM",
+    colour: "#5f59a4",
+    name: "dreamstrider",
+    game: "cc",
+    matImage: "character-mats/custom-content/cc-dreamstrider.jpeg",
+    matImageBack: "character-mats/custom-content/cc-dreamstrider-back.jpeg",
+    sheetImage: "character-perks/custom-content/cc-dreamstrider-perks.jpeg",
+    base: true,
+    link: "https://discord.com/channels/728375347732807825/1317189462131867698",
+    linkLabel: "Created by kalamadude",
+  },
+  {
     class: "EW",
     colour: "#708390",
     name: "echowight",
