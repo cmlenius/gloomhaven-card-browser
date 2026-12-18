@@ -482,6 +482,10 @@
   <priority>0.64</priority>
 </url>
 <url>
+  <loc>https://gloomhavencards.com/cc/characters/DRM</loc>
+  <priority>0.64</priority>
+</url>
+<url>
   <loc>https://gloomhavencards.com/cc/characters/EW</loc>
   <priority>0.64</priority>
 </url>

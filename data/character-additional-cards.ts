@@ -4,32 +4,44 @@ export const characterAdditionalCards: Record<string, Record<string, CharacterAd
   cc: {
     RK: [
       {
-        label: "Bonefires",
+        label: "Bonfires",
         horizontal: true,
         cards: [
           {
-            name: "bonefire of cleansing",
-            image: "character-ability-cards/custom-content/RK/cc-add-bonefire-of-cleansing.jpeg",
+            name: "bonfire of cleansing",
+            image: "character-ability-cards/custom-content/RK/cc-add-bonfire-of-cleansing.jpeg",
           },
           {
-            name: "bonefire of fortune",
-            image: "character-ability-cards/custom-content/RK/cc-add-bonefire-of-fortune.jpeg",
+            name: "bonfire of fortune",
+            image: "character-ability-cards/custom-content/RK/cc-add-bonfire-of-fortune.jpeg",
           },
           {
-            name: "bonefire of healing",
-            image: "character-ability-cards/custom-content/RK/cc-add-bonefire-of-healing.jpeg",
+            name: "bonfire of healing",
+            image: "character-ability-cards/custom-content/RK/cc-add-bonfire-of-healing.jpeg",
           },
           {
-            name: "bonefire of retaliation",
-            image: "character-ability-cards/custom-content/RK/cc-add-bonefire-of-retaliation.jpeg",
+            name: "bonfire of retaliation",
+            image: "character-ability-cards/custom-content/RK/cc-add-bonfire-of-retaliation.jpeg",
           },
           {
-            name: "bonefire of strength",
-            image: "character-ability-cards/custom-content/RK/cc-add-bonefire-of-strength.jpeg",
+            name: "bonfire of strength",
+            image: "character-ability-cards/custom-content/RK/cc-add-bonfire-of-strength.jpeg",
           },
           {
-            name: "bonefire of swiftness",
-            image: "character-ability-cards/custom-content/RK/cc-add-bonefire-of-swiftness.jpeg",
+            name: "bonfire of swiftness",
+            image: "character-ability-cards/custom-content/RK/cc-add-bonfire-of-swiftness.jpeg",
+          },
+        ],
+      },
+    ],
+    DRM: [
+      {
+        label: "Solo Item",
+        cards: [
+          {
+            name: "star-crossed slippers",
+            image: "character-ability-cards/custom-content/DRM/cc-add-solo-back.jpeg",
+            imageBack: "character-ability-cards/custom-content/DRM/cc-add-solo-front.jpeg",
           },
         ],
       },
