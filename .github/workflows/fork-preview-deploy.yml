@@ -1,0 +1,150 @@
+name: Fork Preview Deploy
+
+on:
+  workflow_run:
+    workflows: ["Fork Preview Build"]
+    types: [completed]
+
+permissions:
+  contents: read
+  actions: read
+  pull-requests: write
+
+jobs:
+  deploy:
+    name: Deploy Fork Preview
+    if: >-
+      github.event.workflow_run.event == 'pull_request' &&
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.head_repository.full_name != github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - name: Resolve PR and verify build artifact
+        id: resolve
+        uses: actions/github-script@v7
+        env:
+          PROJECT_NAME: ${{ vars.CLOUDFLARE_PAGES_PROJECT_NAME }}
+        with:
+          script: |
+            const runId = context.payload.workflow_run.id;
+            const headSha = context.payload.workflow_run.head_sha;
+
+            // Skipped builds still complete with conclusion === "success", so check for the artifact first.
+            const { data: artifactsData } = await github.rest.actions.listWorkflowRunArtifacts({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              run_id: runId,
+            });
+            const hasArtifact = artifactsData.artifacts.some(
+              (a) => a.name === "fork-preview-out" && !a.expired
+            );
+            if (!hasArtifact) {
+              core.info("No fork-preview-out artifact found (build job was likely skipped). Skipping deploy.");
+              core.setOutput("should_deploy", "false");
+              return;
+            }
+
+            // Look up the PR via GitHub's API rather than trusting fork-controlled metadata.
+            const pulls = await github.paginate(github.rest.pulls.list, {
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              state: "open",
+              per_page: 100,
+            });
+
+            const pr = pulls.find(
+              (p) =>
+                p.head.sha === headSha &&
+                p.head.repo &&
+                p.head.repo.fork === true &&
+                p.labels.some((l) => l.name === "deploy-preview")
+            );
+
+            if (!pr) {
+              core.info("No open fork PR with 'deploy-preview' label matched head SHA. Skipping deploy.");
+              core.setOutput("should_deploy", "false");
+              return;
+            }
+
+            if (!process.env.PROJECT_NAME) {
+              core.setFailed("Repository variable CLOUDFLARE_PAGES_PROJECT_NAME is not configured.");
+              return;
+            }
+
+            core.setOutput("should_deploy", "true");
+            core.setOutput("pr_number", String(pr.number));
+            core.setOutput("head_sha", headSha);
+
+      - name: Download build artifact
+        if: steps.resolve.outputs.should_deploy == 'true'
+        uses: actions/download-artifact@v4
+        with:
+          name: fork-preview-out
+          path: ./out
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          run-id: ${{ github.event.workflow_run.id }}
+
+      - name: Strip Pages Functions files from static output
+        if: steps.resolve.outputs.should_deploy == 'true'
+        run: rm -rf ./out/_worker.js ./out/_routes.json ./out/functions
+
+      - name: Deploy to Cloudflare Pages
+        id: deploy
+        if: steps.resolve.outputs.should_deploy == 'true'
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy ./out --project-name=${{ vars.CLOUDFLARE_PAGES_PROJECT_NAME }} --branch=pr-${{ steps.resolve.outputs.pr_number }} --commit-hash=${{ steps.resolve.outputs.head_sha }} --commit-dirty=true
+
+      - name: Comment preview URL on PR
+        if: steps.resolve.outputs.should_deploy == 'true'
+        uses: actions/github-script@v7
+        env:
+          PR_NUMBER: ${{ steps.resolve.outputs.pr_number }}
+          HEAD_SHA: ${{ steps.resolve.outputs.head_sha }}
+          DEPLOYMENT_URL: ${{ steps.deploy.outputs.deployment-url }}
+          ALIAS_URL: ${{ steps.deploy.outputs.pages-deployment-alias-url }}
+        with:
+          script: |
+            const prNumber = Number(process.env.PR_NUMBER);
+            const shortSha = (process.env.HEAD_SHA || "").slice(0, 7);
+            const deploymentUrl = process.env.DEPLOYMENT_URL;
+            const aliasUrl = process.env.ALIAS_URL;
+
+            const marker = "<!-- cloudflare-fork-preview -->";
+            const lines = [
+              marker,
+              "### Cloudflare Pages Preview",
+              "",
+              ...(aliasUrl ? [`- **Preview URL:** ${aliasUrl}`] : []),
+              ...(deploymentUrl ? [`- **Commit URL (\`${shortSha}\`):** ${deploymentUrl}`] : []),
+            ];
+            const body = lines.join("\n");
+
+            const comments = await github.paginate(github.rest.issues.listComments, {
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: prNumber,
+              per_page: 100,
+            });
+
+            const existing = comments.find(
+              (c) => c.user?.type === "Bot" && c.body?.includes(marker)
+            );
+
+            if (existing) {
+              await github.rest.issues.updateComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                comment_id: existing.id,
+                body,
+              });
+            } else {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: prNumber,
+                body,
+              });
+            }
